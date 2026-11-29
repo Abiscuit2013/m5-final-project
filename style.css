@@ -3,7 +3,6 @@
   box-sizing: border-box;
 }
 
-
 body {
   font-family: "Xmind", sans-serif;
   position: absolute;
@@ -25,7 +24,6 @@ header {
 nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   background-color: rgb(67, 80, 79);
   border-radius: 0 0 24% 24%;
   z-index: 10;
@@ -41,12 +39,12 @@ nav {
   width: 55px;
   height: 30px;
   background-color: transparent;
-  padding-right: 8px;
+  margin-right: 12px;
 }
 
 .logo__text {
   font-style: italic;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 300;
   color: white;
 }
@@ -106,23 +104,59 @@ nav {
 
 .top__bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   margin: 0 12px;
   padding: 0 24px 0 8px;
   align-items: center;
+}
+
+.sort {
+  min-height: 24px;
+  min-width: 80px;
+  max-width: 250px;
+  justify-self: center;
+  margin: 12px 36px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .container__content--movies {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  overflow-x: auto; 
+  overflow-x: auto;
   justify-content: center;
   padding-left: 16px;
   padding-right: 16px;
   gap: 16px;
   margin-top: 24px;
-  margin:0 auto;
+  margin: 0 auto;
   width: 100vw;
 }
 
@@ -131,29 +165,28 @@ nav {
   min-width: 150px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: left;
   align-items: center;
-  transform: translateY(12px)
+  transform: translateY(12px);
 }
 
-.movie__poster {
+.movie__card--img {
   width: 80%;
   border-radius: 16px;
   opacity: 0.95;
 }
 
-.movie__poster:hover {
+.movie__card--img:hover {
   transform: scale(1.03);
   cursor: pointer;
   opacity: 1;
 }
 
 .movie__card--text {
-  
   margin-top: -16px;
 }
 
-.movie__title {
+.movie__card--title {
   font-weight: 600;
   font-size: 22px;
 }
@@ -161,4 +194,47 @@ nav {
 .movie__year {
   margin-top: -20px;
   font-weight: 400;
+}
+
+/* adapt */
+
+@media (max-width: 550px) {
+
+.container__nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 18vh;
+}
+
+.nav__logo {
+  margin: 0 auto;
+}
+
+.nav__logo--img {
+  visibility: hidden;
+  width:0px;
+}
+
+.logo__text {
+  font-size: 40px;
+  margin: 0px 4px 12px 4px;
+  transform: translateY(-6px)
+}
+
+.search__input {
+  font-size: 18px;
+  margin-bottom: 12px;
+  width: 50vw;
+}
+
+.search__button {
+  font-size: 18px;
+  transform: translateY(-20%);
+}
+
+.container__content--movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
 }

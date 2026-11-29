@@ -38,23 +38,27 @@
   <!-- SEARCH RESULTS/CONTENT -->
 
   <main class="container__content">
-    <div class="top__bar">
-      <h2 id="showing-results">Showing:</h2>
+    <div class="top__bar" id="showing-results">
+      <h2></h2>
+       
+
+          
+        </div>
+
         <div class="sort">
           <label for="sort" class="sort__label">Sort by:
           </label>
 
           <select id="sort">
-            <option>Default</option>
-            <option>A-Z</option>
-            <option>Newest</option>
-            <option>Oldest</option>
+            <option default selcted value="">Default</option>
+            <option value="az">A-Z</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
           </select>
-    </div>
-      
-    </div>
+        </div>
 
     <div class="container__content--movies" id="movie-results">
+
 
       <!-- <div class="movie__card">
         <img src="https://www.themoviedb.org/t/p/original/qMxAmzGQO722q0UlssCOPhrXmvX.jpg" alt="Movie Poster" class="movie__poster">
